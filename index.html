@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Phishing Email Analyzer</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="app-header">
+        <div class="logo-glow"></div>
+        <h1>Phishing Email Analyzer</h1>
+      </header>
+
+      <main class="layout">
+        <section class="card input-card">
+          <h2>1. Email Input</h2>
+          <p class="helper-text">
+            Paste a suspicious email body and (optionally) raw headers.
+          </p>
+
+          <label for="emailInput" class="field-label">Email body</label>
+          <textarea
+            id="emailInput"
+            placeholder="Paste the email content here..."
+          ></textarea>
+
+          <label for="headerInput" class="field-label"
+            >Email headers (optional)</label
+          >
+          <textarea
+            id="headerInput"
+            class="small"
+            placeholder="From: ...&#10;Reply-To: ...&#10;Return-Path: ...&#10;Received: ..."
+          ></textarea>
+
+          <div class="button-row">
+            <button id="analyzeBtn" class="btn primary">Run Analysis</button>
+            <button id="copyReportBtn" class="btn ghost">Copy Report</button>
+            <button id="downloadPdfBtn" class="btn outline">
+              Download PDF Report
+            </button>
+          </div>
+
+          <div class="sandbox" id="sandbox">
+            <h3>Sandbox Simulation</h3>
+            <div class="progress-container">
+              <div class="progress-bar" id="sandboxProgress"></div>
+            </div>
+            <ul id="sandboxSteps" class="sandbox-steps"></ul>
+          </div>
+        </section>
+
+        <section class="card results-card">
+          <h2>2. Analysis Results</h2>
+
+          <div id="riskSummary" class="risk-summary">
+            <div class="risk-score">
+              <span id="riskPercent" class="risk-percent">0%</span>
+              <span id="riskLabel" class="badge badge-low">Low</span>
+            </div>
+            <p id="riskText" class="risk-text">
+              Run an analysis to see the phishing risk level.
+            </p>
+          </div>
+
+          <div class="accordion">
+            <div class="accordion-item">
+              <button class="accordion-header" data-target="linksSection">
+                Links &amp; Domains
+                <span class="chevron">▼</span>
+              </button>
+              <div class="accordion-body" id="linksSection">
+                <div id="linkResults" class="results-list"></div>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <button class="accordion-header" data-target="headersSection">
+                Headers &amp; Sender
+                <span class="chevron">▼</span>
+              </button>
+              <div class="accordion-body" id="headersSection">
+                <div id="headerResults" class="results-list"></div>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <button class="accordion-header" data-target="formatSection">
+                Content &amp; Formatting
+                <span class="chevron">▼</span>
+              </button>
+              <div class="accordion-body" id="formatSection">
+                <div id="formatResults" class="results-list"></div>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <button class="accordion-header" data-target="heatmapSection">
+                Phishing Keyword Heatmap
+                <span class="chevron">▼</span>
+              </button>
+              <div class="accordion-body" id="heatmapSection">
+                <div id="heatmapOutput" class="heatmap"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="charts">
+            <div class="chart-card">
+              <h3>Overall Risk</h3>
+              <canvas id="overallChart"></canvas>
+            </div>
+            <div class="chart-card">
+              <h3>Indicators by Category</h3>
+              <canvas id="categoryChart"></canvas>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
